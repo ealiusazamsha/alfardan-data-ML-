@@ -7,7 +7,7 @@ docker compose -f database/compose.yaml up -d --wait
 pip install -r database/requirements.txt
 $env:DATABASE_URL="postgresql://enterprise_dev:local_schema_only@127.0.0.1:5434/alfardan_enterprise"
 python -m database.migrate
-python -m pytest database/test_schema.py -q
+python -m pytest database/test_schema.py database/test_integrity.py -q
 ```
 Only for loopback synthetic development. No real credentials or customer data. Migration checksums prevent editing applied SQL. New changes require new numbered migrations.
 
@@ -39,4 +39,4 @@ flowchart LR
 - **reporting (7):** kpi_definition, kpi_observation, conversation, message, report, report_schedule, report_run
 
 ## Outstanding integrity and security work
-Domain tables are canonical targets, but ingestion into them, row-level authorization, separate database roles, immutable audit permissions, ledger posting balance enforcement, cross-entity consistency (customer/vehicle/location), reservation overlap constraints, and knowledge vector indexing are not implemented. Currency values in automotive and hospitality are assumed QAR for the pilot. Operational KPI definitions and accounting recognition rules require stakeholder confirmation. Finance journal balance view detects imbalance but does not block posting. pgvector and model runtime are intentionally deferred. No production deployment. Tests require actual PostgreSQL. 
+Domain tables are canonical targets, but ingestion into them, row-level authorization, separate database roles, immutable audit permissions, complete cross-entity consistency, temporal checks, and knowledge vector indexing are not implemented; migration 003 adds basic posting balance enforcement, selected identity links and reservation overlap protection. Currency values in automotive and hospitality are assumed QAR for the pilot. Operational KPI definitions and accounting recognition rules require stakeholder confirmation. Migration 003 blocks unbalanced posting under the documented workflow. See [validation gate](VALIDATION.md) for limitations. pgvector and model runtime are intentionally deferred. No production deployment. Tests require actual PostgreSQL. 

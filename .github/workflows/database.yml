@@ -1,0 +1,29 @@
+name: Enterprise PostgreSQL validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: alfardan_test
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: disposable_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test_user -d alfardan_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://test_user:disposable_ci_only@127.0.0.1:5432/alfardan_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r database/requirements.txt
+      - run: python -m database.migrate
+      - run: python -m pytest database/test_schema.py database/test_integrity.py -q

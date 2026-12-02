@@ -9,7 +9,7 @@ def test_schema():
     with psycopg.connect(os.environ["DATABASE_URL"]) as c:
         rows=c.execute("SELECT schemaname||'.'||tablename FROM pg_tables").fetchall()
         assert set(EXPECTED)<=set(x[0] for x in rows)
-        assert c.execute("SELECT count(*) FROM schema_admin.migration").fetchone()[0]==2
+        assert c.execute("SELECT count(*) FROM schema_admin.migration").fetchone()[0]==3
         assert c.execute("SELECT count(*) FROM analytics.auto_sales_monthly").fetchone()[0]>=0
         assert c.execute("SELECT count(*) FROM analytics.occupancy_daily").fetchone()[0]>=0
 def test_constraints():
