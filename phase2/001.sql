@@ -1,0 +1,10 @@
+CREATE SCHEMA IF NOT EXISTS bronze;
+CREATE SCHEMA IF NOT EXISTS silver;
+CREATE SCHEMA IF NOT EXISTS gold;
+CREATE TABLE IF NOT EXISTS bronze.batch (sha text PRIMARY KEY, source_bytes bytea NOT NULL, summary jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS bronze.sale (sha text REFERENCES bronze.batch, row_no integer, payload jsonb NOT NULL, PRIMARY KEY(sha,row_no));
+CREATE TABLE IF NOT EXISTS silver.sale (sha text REFERENCES bronze.batch, id text, sold_on date NOT NULL, location text NOT NULL CHECK(location='AUTO01'), quantity integer NOT NULL CHECK(quantity>0), price bigint NOT NULL CHECK(price>=0), discount bigint NOT NULL CHECK(discount>=0 AND discount<=quantity*price), status text NOT NULL CHECK(status IN ('COMPLETED','CANCELLED')), revenue_qar bigint GENERATED ALWAYS AS (CASE WHEN status='COMPLETED' THEN quantity*price-discount ELSE 0 END) STORED, PRIMARY KEY(sha,id));
+CREATE TABLE IF NOT EXISTS silver.quarantine (sha text REFERENCES bronze.batch, row_no integer, payload jsonb NOT NULL, PRIMARY KEY(sha,row_no));
+CREATE OR REPLACE VIEW gold.monthly AS SELECT sha,to_char(sold_on,'YYYY-MM') AS period,sum(revenue_qar)::bigint AS revenue_qar FROM silver.sale GROUP BY sha,to_char(sold_on,'YYYY-MM');
+CREATE TABLE IF NOT EXISTS gold.model (sha text PRIMARY KEY REFERENCES bronze.batch, artifact jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS gold.active (singleton boolean PRIMARY KEY CHECK(singleton), sha text NOT NULL REFERENCES bronze.batch);
