@@ -1,0 +1,15 @@
+CREATE SCHEMA IF NOT EXISTS analytics;
+CREATE VIEW analytics.auto_sales_monthly AS SELECT l.unit_id,date_trunc('month',o.ordered_on::timestamp)::date AS month,count(DISTINCT o.id) AS orders,sum(s.net_amount) AS revenue_qar,sum(s.net_amount-s.cost) AS gross_margin_qar FROM automotive.sale_order o JOIN automotive.sale_line s ON s.order_id=o.id JOIN core.location l ON l.id=o.location_id WHERE o.status='completed' GROUP BY 1,2;
+CREATE VIEW analytics.auto_lead_cohort AS SELECT location_id,date_trunc('month',created_at AT TIME ZONE 'Asia/Qatar')::date AS month,count(*) AS leads,count(*) FILTER(WHERE status='won') AS won FROM automotive.lead GROUP BY 1,2;
+CREATE VIEW analytics.part_stock AS SELECT part_id,location_id,sum(quantity_delta) AS on_hand FROM automotive.part_movement GROUP BY 1,2;
+CREATE VIEW analytics.occupancy_daily AS SELECT t.property_id,n.day,count(*) FILTER(WHERE n.available) AS available_nights,count(*) FILTER(WHERE n.occupied) AS occupied_nights,sum(n.revenue) AS room_revenue_qar FROM hospitality.room_night n JOIN hospitality.room r ON r.id=n.room_id JOIN hospitality.room_type t ON t.id=r.type_id GROUP BY 1,2;
+CREATE VIEW analytics.journal_balance AS SELECT j.id,j.unit_id,j.status,coalesce(sum(l.debit),0)-coalesce(sum(l.credit),0) AS imbalance FROM finance.journal j LEFT JOIN finance.journal_line l ON l.journal_id=j.id GROUP BY j.id;
+CREATE INDEX ON automotive.sale_order(location_id,ordered_on);
+CREATE INDEX ON automotive.lead(location_id,created_at);
+CREATE INDEX ON automotive.service_order(vehicle_id,opened_at);
+CREATE INDEX ON automotive.part_movement(part_id,location_id,occurred_at);
+CREATE INDEX ON hospitality.room_night(day);
+CREATE INDEX ON finance.journal(unit_id,posted_on);
+CREATE INDEX ON ml.prediction(version_id,target_at);
+CREATE INDEX ON governance.audit_event(occurred_at);
+CREATE INDEX ON engineering.pipeline_run(batch_id);
