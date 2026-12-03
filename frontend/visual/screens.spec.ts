@@ -28,3 +28,5 @@ test('navigation search and local detail',async({page})=>{
  await page.keyboard.press('Escape');
  await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('registered route and contextual workflow',async({page})=>{await page.goto('/#/automotive/sales-intelligence');await expect(page.getByRole('heading',{level:1})).toContainText('S06');await page.getByRole('textbox',{name:'Filter demo table rows'}).fill('Qualified');await page.getByRole('button',{name:'Generate contextual report → S37'}).click();await page.getByRole('link',{name:'Preview destination'}).click();await expect(page.getByRole('heading',{level:1})).toContainText('S37');await expect(page.getByText('Incoming demo context')).toBeVisible();await expect(page.getByText('Snapshot: DEMO-2026-11 · Filter: Qualified')).toBeVisible();});

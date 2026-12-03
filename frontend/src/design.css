@@ -16,3 +16,5 @@
 .layout-S38 .panel:nth-child(1),.layout-S38 .panel:nth-child(2){grid-column:span 3}.layout-S38 .panel:nth-child(3){grid-column:span 6}.layout-S38 .panel:nth-child(5){grid-column:span 8}
 }
 .workspace footer a{text-decoration:underline}.workspace .panel h2{line-height:1.25}.workspace .plot text{font-family:Arial,sans-serif}
+
+.workflow-panel{margin-top:16px}.workflow-panel button{margin:4px 6px 4px 0}.workflow-context{border:1px solid var(--border);background:var(--table);padding:12px;margin-top:10px;border-radius:6px}.workflow-context p{margin:6px 0}.workflow-context .primary{margin-right:8px}
