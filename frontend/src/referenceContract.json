@@ -1,0 +1,590 @@
+{
+  "routes": [
+    {
+      "id": "S01",
+      "title": "Executive Command Center",
+      "module": "M01",
+      "provenance": "Existing-source candidate",
+      "route": "/executive/executive-command-center",
+      "permission": "s01.read"
+    },
+    {
+      "id": "S02",
+      "title": "KPI Drilldown & Performance Analysis",
+      "module": "M01",
+      "provenance": "Existing-source candidate",
+      "route": "/executive/kpi-drilldown-performance-analysis",
+      "permission": "s02.read"
+    },
+    {
+      "id": "S03",
+      "title": "AI Copilot & Decision Support",
+      "module": "M01",
+      "provenance": "New static mockup",
+      "route": "/executive/ai-copilot-decision-support",
+      "permission": "s03.read"
+    },
+    {
+      "id": "S04",
+      "title": "KPI Explorer",
+      "module": "M01",
+      "provenance": "New static mockup",
+      "route": "/executive/kpi-explorer",
+      "permission": "s04.read"
+    },
+    {
+      "id": "S05",
+      "title": "Automotive Executive Intelligence",
+      "module": "M02",
+      "provenance": "New static mockup",
+      "route": "/automotive/automotive-executive-intelligence",
+      "permission": "s05.read"
+    },
+    {
+      "id": "S06",
+      "title": "Sales Intelligence",
+      "module": "M02",
+      "provenance": "New static mockup",
+      "route": "/automotive/sales-intelligence",
+      "permission": "s06.read"
+    },
+    {
+      "id": "S07",
+      "title": "After-sales Service Operations",
+      "module": "M02",
+      "provenance": "New static mockup",
+      "route": "/automotive/after-sales-service-operations",
+      "permission": "s07.read"
+    },
+    {
+      "id": "S08",
+      "title": "Spare Parts & Supply Chain Intelligence",
+      "module": "M02",
+      "provenance": "Existing-source candidate",
+      "route": "/automotive/spare-parts-supply-chain-intelligence",
+      "permission": "s08.read"
+    },
+    {
+      "id": "S09",
+      "title": "Warranty & Anomaly Detection",
+      "module": "M02",
+      "provenance": "Existing-source candidate",
+      "route": "/automotive/warranty-anomaly-detection",
+      "permission": "s09.read"
+    },
+    {
+      "id": "S10",
+      "title": "Automotive Customer 360",
+      "module": "M02",
+      "provenance": "Existing-source candidate",
+      "route": "/automotive/automotive-customer-360",
+      "permission": "s10.read"
+    },
+    {
+      "id": "S11",
+      "title": "Hospitality Executive Dashboard",
+      "module": "M03",
+      "provenance": "Existing-source candidate",
+      "route": "/hospitality/hospitality-executive-dashboard",
+      "permission": "s11.read"
+    },
+    {
+      "id": "S12",
+      "title": "Rooms & Occupancy Intelligence",
+      "module": "M03",
+      "provenance": "New static mockup",
+      "route": "/hospitality/rooms-occupancy-intelligence",
+      "permission": "s12.read"
+    },
+    {
+      "id": "S13",
+      "title": "Food & Beverage Intelligence",
+      "module": "M03",
+      "provenance": "Existing-source candidate",
+      "route": "/hospitality/food-beverage-intelligence",
+      "permission": "s13.read"
+    },
+    {
+      "id": "S14",
+      "title": "Property Asset & Predictive Maintenance Intelligence",
+      "module": "M03",
+      "provenance": "Existing-source candidate",
+      "route": "/hospitality/property-asset-predictive-maintenance-intelligence",
+      "permission": "s14.read"
+    },
+    {
+      "id": "S15",
+      "title": "Hospitality Revenue & Finance",
+      "module": "M03",
+      "provenance": "New static mockup",
+      "route": "/hospitality/hospitality-revenue-finance",
+      "permission": "s15.read"
+    },
+    {
+      "id": "S16",
+      "title": "Global Event Monitoring & Geospatial Risk",
+      "module": "M04",
+      "provenance": "Existing-source candidate",
+      "route": "/risk/global-event-monitoring-geospatial-risk",
+      "permission": "s16.read"
+    },
+    {
+      "id": "S17",
+      "title": "Event Impact Assessment",
+      "module": "M04",
+      "provenance": "New static mockup",
+      "route": "/risk/event-impact-assessment",
+      "permission": "s17.read"
+    },
+    {
+      "id": "S18",
+      "title": "Predictive Insights & Forecasting",
+      "module": "M04",
+      "provenance": "Existing-source candidate",
+      "route": "/risk/predictive-insights-forecasting",
+      "permission": "s18.read"
+    },
+    {
+      "id": "S19",
+      "title": "Risk Mitigation & Business Resilience",
+      "module": "M04",
+      "provenance": "Existing-source candidate",
+      "route": "/risk/risk-mitigation-business-resilience",
+      "permission": "s19.read"
+    },
+    {
+      "id": "S20",
+      "title": "Advanced Predictive Analytics & Forecasting",
+      "module": "M04",
+      "provenance": "Existing-source candidate",
+      "route": "/risk/advanced-predictive-analytics-forecasting",
+      "permission": "s20.read"
+    },
+    {
+      "id": "S21",
+      "title": "What-if Scenario & Monte Carlo Simulation",
+      "module": "M04",
+      "provenance": "Existing-source candidate",
+      "route": "/risk/what-if-scenario-monte-carlo-simulation",
+      "permission": "s21.read"
+    },
+    {
+      "id": "S22",
+      "title": "Forecast Assumptions & Sensitivity Analysis",
+      "module": "M04",
+      "provenance": "Existing-source candidate",
+      "route": "/risk/forecast-assumptions-sensitivity-analysis",
+      "permission": "s22.read"
+    },
+    {
+      "id": "S23",
+      "title": "Data Engineering Control Center",
+      "module": "M05",
+      "provenance": "Existing-source candidate",
+      "route": "/data/data-engineering-control-center",
+      "permission": "s23.read"
+    },
+    {
+      "id": "S24",
+      "title": "Interactive Data Lineage & Pipeline Visualization",
+      "module": "M05",
+      "provenance": "Existing-source candidate",
+      "route": "/data/interactive-data-lineage-pipeline-visualization",
+      "permission": "s24.read"
+    },
+    {
+      "id": "S25",
+      "title": "Data Quality & Anomaly Monitoring",
+      "module": "M05",
+      "provenance": "Existing-source candidate",
+      "route": "/data/data-quality-anomaly-monitoring",
+      "permission": "s25.read"
+    },
+    {
+      "id": "S26",
+      "title": "Enterprise Data Catalog & Data Source Explorer",
+      "module": "M05",
+      "provenance": "Existing-source candidate",
+      "route": "/data/enterprise-data-catalog-data-source-explorer",
+      "permission": "s26.read"
+    },
+    {
+      "id": "S27",
+      "title": "Infrastructure Performance & FinOps",
+      "module": "M05",
+      "provenance": "Existing-source candidate",
+      "route": "/data/infrastructure-performance-finops",
+      "permission": "s27.read"
+    },
+    {
+      "id": "S28",
+      "title": "ML Model Registry & Performance Dashboard",
+      "module": "M06",
+      "provenance": "Existing-source candidate",
+      "route": "/ml/ml-model-registry-performance-dashboard",
+      "permission": "s28.read"
+    },
+    {
+      "id": "S29",
+      "title": "Model Drift & Prediction Monitoring",
+      "module": "M06",
+      "provenance": "Existing-source candidate",
+      "route": "/ml/model-drift-prediction-monitoring",
+      "permission": "s29.read"
+    },
+    {
+      "id": "S30",
+      "title": "Feature Store & Feature Engineering Explorer",
+      "module": "M06",
+      "provenance": "Existing-source candidate",
+      "route": "/ml/feature-store-feature-engineering-explorer",
+      "permission": "s30.read"
+    },
+    {
+      "id": "S31",
+      "title": "Explainable AI & Prediction Attribution",
+      "module": "M06",
+      "provenance": "Existing-source candidate",
+      "route": "/ml/explainable-ai-prediction-attribution",
+      "permission": "s31.read"
+    },
+    {
+      "id": "S32",
+      "title": "User Management & Role-Based Access Control",
+      "module": "M07",
+      "provenance": "Existing-source candidate",
+      "route": "/admin/user-management-role-based-access-control",
+      "permission": "s32.read"
+    },
+    {
+      "id": "S33",
+      "title": "Security & Audit Trail",
+      "module": "M07",
+      "provenance": "Existing-source candidate",
+      "route": "/admin/security-audit-trail",
+      "permission": "s33.read"
+    },
+    {
+      "id": "S34",
+      "title": "Data Governance & Access Approvals",
+      "module": "M07",
+      "provenance": "New static mockup",
+      "route": "/admin/data-governance-access-approvals",
+      "permission": "s34.read"
+    },
+    {
+      "id": "S35",
+      "title": "System Configuration & Integration Management",
+      "module": "M07",
+      "provenance": "New static mockup",
+      "route": "/admin/system-configuration-integration-management",
+      "permission": "s35.read"
+    },
+    {
+      "id": "S36",
+      "title": "Web Data Acquisition & Knowledge Extraction",
+      "module": "M08",
+      "provenance": "Existing-source candidate",
+      "route": "/laboratory/web-data-acquisition-knowledge-extraction",
+      "permission": "s36.read"
+    },
+    {
+      "id": "S37",
+      "title": "AI Conversational Reporting Assistant",
+      "module": "M09",
+      "provenance": "Existing-source candidate",
+      "route": "/reporting/ai-conversational-reporting-assistant",
+      "permission": "s37.read"
+    },
+    {
+      "id": "S38",
+      "title": "Advanced Custom Report Builder",
+      "module": "M09",
+      "provenance": "Existing-source candidate",
+      "route": "/reporting/advanced-custom-report-builder",
+      "permission": "s38.read"
+    },
+    {
+      "id": "S39",
+      "title": "Report Repository & Management",
+      "module": "M09",
+      "provenance": "Existing-source candidate",
+      "route": "/reporting/report-repository-management",
+      "permission": "s39.read"
+    },
+    {
+      "id": "S40",
+      "title": "AI Report Orchestrator & Scheduling",
+      "module": "M09",
+      "provenance": "Existing-source candidate",
+      "route": "/reporting/ai-report-orchestrator-scheduling",
+      "permission": "s40.read"
+    }
+  ],
+  "workflows": [
+    {
+      "from": "S01",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S02",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S03",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S04",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S05",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S06",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S07",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S08",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S09",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S10",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S11",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S12",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S13",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S14",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S15",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S16",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S17",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S18",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S19",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S20",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S21",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S22",
+      "to": "S37",
+      "action": "Generate contextual report",
+      "payload": "business_unit; date_range; dataset_snapshot; filters",
+      "control": "Recheck data and export permissions"
+    },
+    {
+      "from": "S23",
+      "to": "S24",
+      "action": "Inspect pipeline lineage",
+      "payload": "pipeline_id",
+      "control": "Read authorization"
+    },
+    {
+      "from": "S24",
+      "to": "S25",
+      "action": "Inspect failed validation",
+      "payload": "dataset_id; run_id",
+      "control": "Read authorization"
+    },
+    {
+      "from": "S26",
+      "to": "S34",
+      "action": "Request dataset access",
+      "payload": "dataset_id",
+      "control": "Approval required"
+    },
+    {
+      "from": "S28",
+      "to": "S29",
+      "action": "Monitor deployed model",
+      "payload": "model_id; version",
+      "control": "Read authorization"
+    },
+    {
+      "from": "S29",
+      "to": "S30",
+      "action": "Inspect affected features",
+      "payload": "model_id; feature_id",
+      "control": "Read authorization"
+    },
+    {
+      "from": "S28",
+      "to": "S31",
+      "action": "Explain prediction",
+      "payload": "model_id; prediction_id",
+      "control": "Read authorization"
+    },
+    {
+      "from": "S32",
+      "to": "S33",
+      "action": "Review access events",
+      "payload": "user_id",
+      "control": "Audit permission"
+    },
+    {
+      "from": "S36",
+      "to": "S26",
+      "action": "Publish validated dataset",
+      "payload": "source_id; snapshot_id",
+      "control": "Steward approval"
+    },
+    {
+      "from": "S37",
+      "to": "S38",
+      "action": "Refine report",
+      "payload": "query_id; filters",
+      "control": "Revalidate query"
+    },
+    {
+      "from": "S37",
+      "to": "S39",
+      "action": "Save generated report",
+      "payload": "report_id; version",
+      "control": "Export permission"
+    },
+    {
+      "from": "S38",
+      "to": "S39",
+      "action": "Save report version",
+      "payload": "report_id; version",
+      "control": "Export permission"
+    },
+    {
+      "from": "S39",
+      "to": "S40",
+      "action": "Schedule report",
+      "payload": "report_id; version",
+      "control": "Recipient authorization and confirmation"
+    },
+    {
+      "from": "S40",
+      "to": "S39",
+      "action": "Open generated artifact",
+      "payload": "report_id; run_id",
+      "control": "Read authorization"
+    }
+  ],
+  "revenue": [
+    {
+      "business_unit": "Automotive",
+      "actual": 420,
+      "forecast": 410
+    },
+    {
+      "business_unit": "Hospitality",
+      "actual": 300,
+      "forecast": 290
+    },
+    {
+      "business_unit": "Combined",
+      "actual": 720,
+      "forecast": 700
+    }
+  ],
+  "period": "Jun-Nov 2026",
+  "unit": "QAR millions"
+}
