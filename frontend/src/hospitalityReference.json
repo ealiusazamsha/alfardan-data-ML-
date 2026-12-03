@@ -1,0 +1,487 @@
+{
+  "S11": {
+    "metrics": [
+      [
+        "Total Revenue",
+        "QAR 612.4M",
+        "+11.6%",
+        "coins"
+      ],
+      [
+        "Occupancy Rate",
+        "78.4%",
+        "+4.8 pp",
+        "bed"
+      ],
+      [
+        "ADR (Avg. Daily Rate)",
+        "QAR 982",
+        "+7.9%",
+        "trend"
+      ],
+      [
+        "RevPAR",
+        "QAR 770",
+        "+14.7%",
+        "bars"
+      ],
+      [
+        "Total Guests",
+        "418,320",
+        "+9.2%",
+        "target"
+      ],
+      [
+        "Guest Satisfaction",
+        "4.6 / 5.0",
+        "+0.2",
+        "spark"
+      ]
+    ],
+    "properties": [
+      [
+        "Alfardan Doha Hotel",
+        "Doha",
+        "82.6%",
+        1045,
+        863,
+        "164.2M",
+        "+12.8%"
+      ],
+      [
+        "Alfardan Marina Resort",
+        "Lusail",
+        "76.9%",
+        1120,
+        861,
+        "138.6M",
+        "+15.1%"
+      ],
+      [
+        "Alfardan Beach Resort",
+        "Al Khor",
+        "71.3%",
+        865,
+        617,
+        "96.4M",
+        "+8.7%"
+      ],
+      [
+        "Alfardan City Hotel",
+        "Doha",
+        "80.1%",
+        930,
+        745,
+        "121.9M",
+        "+10.9%"
+      ],
+      [
+        "Alfardan Suites",
+        "The Pearl",
+        "77.4%",
+        989,
+        765,
+        "91.3M",
+        "+9.5%"
+      ]
+    ],
+    "mix": [
+      [
+        "Rooms",
+        58.4
+      ],
+      [
+        "Food & Beverage",
+        22.6
+      ],
+      [
+        "Events & Meetings",
+        9.8
+      ],
+      [
+        "Spa & Wellness",
+        4.7
+      ],
+      [
+        "Other Services",
+        4.5
+      ]
+    ],
+    "regions": [
+      [
+        "GCC",
+        36.8
+      ],
+      [
+        "Europe",
+        22.1
+      ],
+      [
+        "Asia",
+        18.3
+      ],
+      [
+        "Americas",
+        11.6
+      ],
+      [
+        "Other",
+        11.2
+      ]
+    ],
+    "events": [
+      [
+        "Regional airspace tension",
+        "Possible flight disruptions, booking slowdown (−5% to −12%)",
+        "High"
+      ],
+      [
+        "Travel advisory (select countries)",
+        "Lower inbound tourism (−3% to −7%)",
+        "Medium"
+      ],
+      [
+        "Oil price volatility (+8%)",
+        "Higher operating costs (+2% to +4%)",
+        "Medium"
+      ],
+      [
+        "Major international event (Qatar)",
+        "Higher occupancy and ADR (+10% to +18%)",
+        "Opportunity"
+      ]
+    ],
+    "insights": [
+      "Occupancy likely to reach 81.9% in Dec 2026 (+4.8 pp), driven by upcoming events and GCC demand.",
+      "Consider a 5–8% ADR increase for high-demand dates (Dec–Jan) with low cancellation risk.",
+      "Increase targeted marketing in Europe and Asia (estimated +18K additional room nights).",
+      "Optimize F&B staffing for weekend peak (+12% demand)."
+    ]
+  },
+  "S13": {
+    "metrics": [
+      [
+        "F&B Revenue",
+        "QAR 148.6M",
+        "+12.9%",
+        "coins"
+      ],
+      [
+        "Total Covers",
+        "1,274,320",
+        "+8.7%",
+        "bed"
+      ],
+      [
+        "Avg. Spend per Cover",
+        "QAR 116.6",
+        "+3.9%",
+        "bars"
+      ],
+      [
+        "F&B Gross Margin",
+        "39.8%",
+        "+2.6 pp",
+        "target"
+      ],
+      [
+        "Food Waste Rate",
+        "4.3%",
+        "−1.2 pp",
+        "alert"
+      ],
+      [
+        "Guest F&B Rating",
+        "4.6 / 5.0",
+        "+0.2",
+        "spark"
+      ]
+    ],
+    "outlets": [
+      [
+        "Alfardan Signature",
+        42.8,
+        312.4,
+        137.1,
+        "41.9%",
+        "+14.8%"
+      ],
+      [
+        "Marina Grill",
+        28.6,
+        246.9,
+        115.9,
+        "40.2%",
+        "+11.9%"
+      ],
+      [
+        "Poolside Bistro",
+        16.3,
+        168.2,
+        97,
+        "37.6%",
+        "+9.4%"
+      ],
+      [
+        "Café Lounge",
+        14.9,
+        238.6,
+        62.4,
+        "34.8%",
+        "+6.7%"
+      ],
+      [
+        "In-Room Dining",
+        12.7,
+        102.1,
+        124.7,
+        "43.5%",
+        "+15.6%"
+      ]
+    ],
+    "menu": [
+      [
+        "Grilled Lamb Chops",
+        7.46,
+        "5.0%",
+        "46.2%"
+      ],
+      [
+        "Seafood Platter",
+        6.92,
+        "4.7%",
+        "44.8%"
+      ],
+      [
+        "Alfardan Signature Burger",
+        5.88,
+        "4.0%",
+        "38.9%"
+      ],
+      [
+        "Saffron Arabic Rice",
+        4.91,
+        "3.3%",
+        "41.5%"
+      ],
+      [
+        "Chocolate Lava Cake",
+        4.26,
+        "2.9%",
+        "57.1%"
+      ]
+    ],
+    "mix": [
+      [
+        "Main Course",
+        38.6
+      ],
+      [
+        "Beverages",
+        21.4
+      ],
+      [
+        "Desserts",
+        12.9
+      ],
+      [
+        "Appetizers",
+        11.8
+      ],
+      [
+        "Others",
+        15.3
+      ]
+    ],
+    "cost": [
+      [
+        "Food Cost",
+        32.1
+      ],
+      [
+        "Beverage Cost",
+        16.8
+      ],
+      [
+        "Labor Cost",
+        18.4
+      ],
+      [
+        "Other Operating",
+        7.9
+      ],
+      [
+        "Gross Margin",
+        39.8
+      ]
+    ],
+    "insights": [
+      "Increase Seafood Platter availability by 20% in Dec–Jan based on +18% forecasted demand. Impact: +QAR 3.6M.",
+      "Reduce food waste from 4.3% to ≤3.5% by improving prep planning and portion control. Savings: ~QAR 1.2M.",
+      "Introduce a weekend brunch promotion (Fri–Sun) to increase covers by an estimated 9–12%. Revenue: +QAR 4.1M."
+    ]
+  },
+  "S14": {
+    "metrics": [
+      [
+        "Total Assets",
+        "24,860",
+        "+3.6%",
+        "bars"
+      ],
+      [
+        "Asset Health Index",
+        "92.4%",
+        "+2.8 pp",
+        "target"
+      ],
+      [
+        "Equipment Uptime",
+        "98.1%",
+        "+0.7 pp",
+        "trend"
+      ],
+      [
+        "Maintenance Cost",
+        "QAR 18.9M",
+        "−6.3%",
+        "coins"
+      ],
+      [
+        "Unplanned Downtime",
+        "142 Hours",
+        "−28.4%",
+        "alert"
+      ],
+      [
+        "PM Compliance",
+        "96.7%",
+        "+4.1 pp",
+        "spark"
+      ]
+    ],
+    "health": [
+      [
+        "HVAC & Cooling",
+        94.8
+      ],
+      [
+        "Electrical System",
+        93.6
+      ],
+      [
+        "Water & Plumbing",
+        91.2
+      ],
+      [
+        "Kitchen Equipment",
+        90.4
+      ],
+      [
+        "Elevators & Lifts",
+        95.1
+      ],
+      [
+        "Other Assets",
+        88.9
+      ]
+    ],
+    "upcoming": [
+      [
+        "Chiller Plant (CP-01)",
+        "Plant Room",
+        "Preventive",
+        "High",
+        "04 Dec 2026"
+      ],
+      [
+        "Elevators (L1–L4)",
+        "Main Tower",
+        "Inspection",
+        "High",
+        "05 Dec 2026"
+      ],
+      [
+        "Boiler System (B-02)",
+        "Utility Area",
+        "Service",
+        "Medium",
+        "07 Dec 2026"
+      ],
+      [
+        "Kitchen Hood (KH-03)",
+        "Main Kitchen",
+        "Cleaning",
+        "Medium",
+        "08 Dec 2026"
+      ],
+      [
+        "Water Pump (WP-05)",
+        "Service Block",
+        "Preventive",
+        "Low",
+        "10 Dec 2026"
+      ]
+    ],
+    "orders": [
+      [
+        "Completed",
+        82.6
+      ],
+      [
+        "In Progress",
+        11.4
+      ],
+      [
+        "Pending",
+        4.1
+      ],
+      [
+        "Overdue",
+        1.9
+      ]
+    ],
+    "lifecycle": [
+      [
+        "HVAC Systems",
+        "7.2 yrs",
+        "12 yrs",
+        "2028–2029",
+        "6.8M"
+      ],
+      [
+        "Generators",
+        "6.5 yrs",
+        "15 yrs",
+        "2030+",
+        "2.9M"
+      ],
+      [
+        "Kitchen Equipment",
+        "5.9 yrs",
+        "10 yrs",
+        "2027–2028",
+        "3.4M"
+      ],
+      [
+        "Elevators & Lifts",
+        "8.1 yrs",
+        "15 yrs",
+        "2029–2030",
+        "4.1M"
+      ],
+      [
+        "Boilers & Utilities",
+        "7.8 yrs",
+        "12 yrs",
+        "2028–2029",
+        "2.7M"
+      ]
+    ],
+    "insights": [
+      "Predicted 68% failure risk for Chiller Plant (CP-02) within next 3 months. Schedule proactive replacement parts.",
+      "Optimize maintenance scheduling to reduce downtime by ~34 hours/month and save ~QAR 420K annually.",
+      "Plan HVAC system renewal for 2028–2029 based on asset age (7.2 yrs) and performance degradation trend."
+    ]
+  }
+}
