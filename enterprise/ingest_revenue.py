@@ -22,9 +22,10 @@ def ingest(conn,raw,source,classification):
         return found[0]
     bronze=dataset("revenue_raw_v1")
     silver=dataset("revenue_curated_v1")
-    batch=conn.execute("INSERT INTO engineering.ingestion_batch(dataset_id,content_sha256,object_uri) VALUES (%s,%s,%s) ON CONFLICT(dataset_id,content_sha256) DO NOTHING RETURNING id",(bronze,digest,"db:raw_record/sha256/"+digest)).fetchone()
+    batch=conn.execute("INSERT INTO engineering.ingestion_batch(dataset_id,content_sha256,object_uri) VALUES (%s,%s,%s) ON CONFLICT(dataset_id,content_sha256) DO NOTHING RETURNING id",(bronze,digest,"db:raw_object/sha256/"+digest)).fetchone()
     if not batch: return {"status":"duplicate_batch","sha256":digest}
     batch=batch[0]
+    conn.execute("INSERT INTO engineering.raw_object(batch_id,content) VALUES (%s,%s)",(batch,raw))
     run=conn.execute("INSERT INTO engineering.pipeline_run(batch_id,started_at,status,code_version) VALUES (%s,clock_timestamp(),'running','revenue-v1') RETURNING id",(batch,)).fetchone()[0]
     accepted=duplicate=rejected=0
     for i,row in enumerate(rows,1):
