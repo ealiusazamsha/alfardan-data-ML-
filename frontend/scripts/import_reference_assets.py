@@ -11,6 +11,9 @@ from PIL import Image
 # Coordinates are normalized to the reviewed 1648x928 reference display.
 # Crop individual illustrations, never the entire dashboard as a UI.
 CROPS={
+    "S08": {"banner":(231,81,805,184),"map":(1144,557,1436,733)},
+    "S09": {"banner":(235,81,808,185)},
+    "S10": {"avatar":(267,239,346,319),"car":(255,719,445,849)},
     "S01": {"logo":(22,11,63,54),"car":(253,570,367,711),"hotel":(601,570,713,712)},
     "S02": {"logo":(17,10,67,65),"car":(276,588,440,698),"hotel":(963,589,1142,698)},
 }

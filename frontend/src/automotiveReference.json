@@ -1,0 +1,398 @@
+{
+  "S08": {
+    "title": "Spare Parts & Supply Chain Intelligence",
+    "subtitle": "Inventory Optimization • Demand Forecasting • Supplier Performance • Supply Risk",
+    "metrics": [
+      [
+        "Total Part SKUs",
+        "592,410",
+        "+5.8% YoY",
+        "car"
+      ],
+      [
+        "Inventory Value",
+        "QAR 718.4M",
+        "+11.2% YoY",
+        "coins"
+      ],
+      [
+        "Parts Fill Rate",
+        "96.3%",
+        "+1.9 pp",
+        "target"
+      ],
+      [
+        "Avg. Lead Time",
+        "12.4 Days",
+        "−18.6%",
+        "trend"
+      ],
+      [
+        "Inventory Turns",
+        "6.8x",
+        "+1.1x",
+        "bars"
+      ]
+    ],
+    "health": [
+      [
+        "Engine & Powertrain",
+        78,
+        15,
+        7
+      ],
+      [
+        "Braking System",
+        82,
+        12,
+        6
+      ],
+      [
+        "Lubricants & Fluids",
+        91,
+        6,
+        3
+      ],
+      [
+        "Electrical & Electronics",
+        76,
+        17,
+        7
+      ],
+      [
+        "Body & Exterior",
+        73,
+        18,
+        9
+      ],
+      [
+        "Tyres & Wheels",
+        88,
+        8,
+        4
+      ]
+    ],
+    "distribution": [
+      [
+        "Engine & Powertrain",
+        28.4
+      ],
+      [
+        "Electrical & Electronics",
+        17.6
+      ],
+      [
+        "Body & Exterior",
+        14.9
+      ],
+      [
+        "Tyres & Wheels",
+        13.2
+      ],
+      [
+        "Braking System",
+        12.6
+      ],
+      [
+        "Lubricants & Fluids",
+        8.7
+      ],
+      [
+        "Other",
+        4.6
+      ]
+    ],
+    "suppliers": [
+      [
+        "Toyota Global Parts",
+        "98.7%",
+        "99.4%",
+        "97.9%",
+        "9.2 d",
+        "Low"
+      ],
+      [
+        "Denso Corporation",
+        "97.9%",
+        "99.1%",
+        "96.8%",
+        "11.6 d",
+        "Low"
+      ],
+      [
+        "Bosch Automotive",
+        "96.2%",
+        "98.7%",
+        "95.6%",
+        "14.1 d",
+        "Medium"
+      ],
+      [
+        "ZF Aftermarket",
+        "95.8%",
+        "98.5%",
+        "94.9%",
+        "15.3 d",
+        "Medium"
+      ],
+      [
+        "Valeo Parts",
+        "94.6%",
+        "98.1%",
+        "93.7%",
+        "16.8 d",
+        "High"
+      ]
+    ],
+    "insights": [
+      "Replenish 14 high-demand SKUs (QAR 18.4M) within next 30 days.",
+      "Supplier risk elevated in APAC for electronics; monitor and add alternate.",
+      "Expected demand +13.6% for braking parts in next quarter.",
+      "Optimize safety stock without impacting fill rate."
+    ]
+  },
+  "S09": {
+    "title": "Warranty & Anomaly Detection",
+    "subtitle": "Claims Insights • Failure Prediction • Anomaly Alerts • Warranty Cost Optimization",
+    "metrics": [
+      [
+        "Warranty Claims",
+        "8,742",
+        "+7.6% YoY",
+        "target"
+      ],
+      [
+        "Warranty Cost",
+        "QAR 36.8M",
+        "+5.9% YoY",
+        "coins"
+      ],
+      [
+        "Claim Rate",
+        "2.9%",
+        "−0.4 pp",
+        "bars"
+      ],
+      [
+        "Avg. Repair Time",
+        "1.9 Days",
+        "−18.3%",
+        "trend"
+      ],
+      [
+        "Anomalies Detected",
+        "124",
+        "+32.0%",
+        "alert"
+      ]
+    ],
+    "distribution": [
+      [
+        "Electrical & Electronics",
+        26.8
+      ],
+      [
+        "Engine & Powertrain",
+        22.5
+      ],
+      [
+        "HVAC & Cooling",
+        13.6
+      ],
+      [
+        "Braking System",
+        11.9
+      ],
+      [
+        "Transmission",
+        9.7
+      ],
+      [
+        "Body & Exterior",
+        8.1
+      ],
+      [
+        "Others",
+        7.4
+      ]
+    ],
+    "models": [
+      [
+        "Land Cruiser 300",
+        "12.6%",
+        "High",
+        "Electrical, Sensor"
+      ],
+      [
+        "Lexus LX 600",
+        "9.8%",
+        "High",
+        "Cooling, HVAC"
+      ],
+      [
+        "Toyota Prado",
+        "6.4%",
+        "Medium",
+        "Brake, Suspension"
+      ],
+      [
+        "BMW X5",
+        "5.9%",
+        "Medium",
+        "Battery, Electronics"
+      ],
+      [
+        "GAC GS8",
+        "3.2%",
+        "Low",
+        "General, Minor"
+      ]
+    ],
+    "brands": [
+      [
+        "Toyota",
+        3.1
+      ],
+      [
+        "Lexus",
+        2.7
+      ],
+      [
+        "BMW",
+        3.4
+      ],
+      [
+        "Porsche",
+        2.1
+      ],
+      [
+        "GAC",
+        3.6
+      ]
+    ],
+    "insights": [
+      "Anomaly spike detected (+32%) in electrical claims for LX 600 — investigate supplier lot.",
+      "Failure risk for Land Cruiser 300 is 12.6% — initiate preventive service campaign.",
+      "Warranty claim rate improved by 0.4 pp.",
+      "Potential warranty cost reduction of approximately QAR 4.2M through early intervention."
+    ]
+  },
+  "S10": {
+    "title": "Automotive Customer 360° & Lifecycle Intelligence",
+    "subtitle": "Customer Insights • Ownership Journey • Lifetime Value • Retention & Next-Best-Action",
+    "metrics": [
+      [
+        "Total Customers",
+        "248,760",
+        "+8.7%",
+        "target"
+      ],
+      [
+        "Active Customers",
+        "182,430",
+        "73.3%",
+        "car"
+      ],
+      [
+        "Repeat Purchase Rate",
+        "36.8%",
+        "+4.2 pp",
+        "trend"
+      ],
+      [
+        "Avg. Customer LTV",
+        "QAR 186.4K",
+        "+11.6%",
+        "coins"
+      ],
+      [
+        "Churn Risk (Next 12M)",
+        "8.9%",
+        "−2.7 pp",
+        "alert"
+      ],
+      [
+        "NPS (Customer Loyalty)",
+        "72",
+        "+6 pts",
+        "spark"
+      ]
+    ],
+    "distribution": [
+      [
+        "Premium Loyal",
+        28.4
+      ],
+      [
+        "Affluent Growth",
+        24.1
+      ],
+      [
+        "Mass Active",
+        26.7
+      ],
+      [
+        "Price Sensitive",
+        12.5
+      ],
+      [
+        "At-Risk",
+        8.3
+      ]
+    ],
+    "funnel": [
+      [
+        "Leads",
+        62430
+      ],
+      [
+        "Test Drives",
+        48220
+      ],
+      [
+        "Purchases",
+        28960
+      ],
+      [
+        "Active Owners",
+        24870
+      ],
+      [
+        "Repeat Buyers",
+        9860
+      ]
+    ],
+    "drivers": [
+      [
+        "Service engagement frequency",
+        24.6
+      ],
+      [
+        "Vehicle age (7.8 years)",
+        20.1
+      ],
+      [
+        "Purchase history (repeat)",
+        17.9
+      ],
+      [
+        "Income segment (premium)",
+        15.4
+      ],
+      [
+        "Digital interaction (high)",
+        11.2
+      ],
+      [
+        "Offer response rate",
+        10.8
+      ]
+    ],
+    "insights": [
+      "Initiate personalized upgrade offer for high-propensity customers.",
+      "Proactively schedule service reminders for at-risk customers.",
+      "Launch loyalty campaign for premium loyal segment.",
+      "Recommend tailored accessories and service bundles."
+    ]
+  }
+}
