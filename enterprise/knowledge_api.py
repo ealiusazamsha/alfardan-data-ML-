@@ -5,7 +5,7 @@ from fastapi import APIRouter,Depends,Header,HTTPException
 from pydantic import BaseModel,Field
 from typing import Literal
 from enterprise.web_acquisition import acquire
-from enterprise.public_rag import store,answer
+from enterprise.public_rag import store,answer,review,index_snapshot
 router=APIRouter(prefix="/api/enterprise/knowledge",tags=["Public knowledge"])
 def operator(authorization:str=Header(default="")):
     expected=os.environ.get("ALFARDAN_KNOWLEDGE_TOKEN","")
@@ -35,3 +35,48 @@ def query(q:Query):
             return answer(conn,q.question,q.mode)
     except Exception:
         raise HTTPException(503,"Knowledge query unavailable")
+
+# Operator review and indexing are separate, explicit requests.
+class Review(BaseModel):
+    decision:Literal["approved","rejected"]
+    reason:str=Field(min_length=1,max_length=500)
+
+@router.get("/snapshots",dependencies=[Depends(operator)])
+def snapshots():
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            conn.execute("SET TRANSACTION READ ONLY")
+            rows=conn.execute("SELECT s.id,s.url,s.fetched_at,s.review_status,count(p.id) FROM knowledge.web_snapshot s LEFT JOIN knowledge.web_passage p ON p.snapshot_id=s.id GROUP BY s.id ORDER BY s.id DESC LIMIT 50").fetchall()
+            return {"snapshots":[dict(zip(("id","url","fetched_at","review_status","passages"),r)) for r in rows]}
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Snapshot registry unavailable")
+
+@router.get("/snapshots/{sid}/passages",dependencies=[Depends(operator)])
+def passages(sid:int):
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            conn.execute("SET TRANSACTION READ ONLY")
+            rows=conn.execute("SELECT ordinal,body FROM knowledge.web_passage WHERE snapshot_id=%s ORDER BY ordinal LIMIT 250",(sid,)).fetchall()
+            return {"passages":[{"ordinal":r[0],"body":r[1]} for r in rows]}
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Passage registry unavailable")
+
+@router.post("/snapshots/{sid}/review",dependencies=[Depends(operator)])
+def review_page(sid:int,body:Review):
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            review(conn,sid,body.decision,body.reason)
+        return {"status":body.decision}
+    except ValueError:
+        raise HTTPException(400,"Invalid review")
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Review unavailable")
+
+@router.post("/snapshots/{sid}/index",dependencies=[Depends(operator)])
+def index_page(sid:int):
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            count=index_snapshot(conn,sid)
+        return {"indexed":count}
+    except Exception:
+        raise HTTPException(503,"Indexing unavailable; check review and local model")

@@ -28,9 +28,38 @@ def store(conn,url,digest,raw,text):
         conn.execute("INSERT INTO knowledge.web_passage(snapshot_id,ordinal,body) VALUES (%s,%s,%s)",(sid,i,body))
     return sid
 
+def review(conn,sid,decision,reason):
+    """Local operator decision; preserve an append-only review history."""
+    row=conn.execute("UPDATE knowledge.web_snapshot SET review_status=%s WHERE id=%s RETURNING id",(decision,sid)).fetchone()
+    if not row: raise ValueError("Unknown snapshot")
+    conn.execute("INSERT INTO knowledge.web_review(snapshot_id,decision,reason) VALUES (%s,%s,%s)",(sid,decision,reason))
+
+def index_snapshot(conn,sid):
+    """Index at most 250 reviewed passages using the configured local model."""
+    model=os.environ.get("ALFARDAN_EMBED_MODEL")
+    if not model: raise ValueError("Embedding model not configured")
+    rows=conn.execute("SELECT p.id,p.body FROM knowledge.web_passage p JOIN knowledge.web_snapshot s ON s.id=p.snapshot_id WHERE s.id=%s AND s.review_status='approved' ORDER BY p.ordinal LIMIT 251",(sid,)).fetchall()
+    if not rows or len(rows)>250: raise ValueError("Snapshot not approved or outside indexing limit")
+    for pid,body in rows:
+        conn.execute("UPDATE knowledge.web_passage SET embedding=%s::public.vector,embedding_model=%s WHERE id=%s",(embed(body),model,pid))
+    return len(rows)
+
 def retrieve(conn,question):
-    # Lexical retrieval is a useful baseline; semantic indexing is a separate gate.
-    return conn.execute("""SELECT p.id,s.url,s.fetched_at,p.body FROM knowledge.web_passage p JOIN knowledge.web_snapshot s ON s.id=p.snapshot_id WHERE s.review_status='approved' AND to_tsvector('simple',p.body) @@ plainto_tsquery('simple',%s) ORDER BY ts_rank(to_tsvector('simple',p.body),plainto_tsquery('simple',%s)) DESC,p.id LIMIT 6""",(question,question)).fetchall()
+    """Combine lexical and semantic ranks, never search unapproved snapshots."""
+    model=os.environ.get("ALFARDAN_EMBED_MODEL")
+    # Fallback is lexical retrieval only if the operator has not configured embeddings.
+    lexical=conn.execute("""SELECT p.id,s.url,s.fetched_at,p.body FROM knowledge.web_passage p JOIN knowledge.web_snapshot s ON s.id=p.snapshot_id WHERE s.review_status='approved' AND NOT EXISTS(SELECT 1 FROM knowledge.web_snapshot n WHERE n.url=s.url AND n.review_status='approved' AND n.id>s.id) AND to_tsvector('simple',p.body) @@ plainto_tsquery('simple',%s) ORDER BY ts_rank(to_tsvector('simple',p.body),plainto_tsquery('simple',%s)) DESC,p.id LIMIT 12""",(question,question)).fetchall()
+    semantic=[]
+    if model:
+        vector=embed(question)
+        semantic=conn.execute("""SELECT p.id,s.url,s.fetched_at,p.body FROM knowledge.web_passage p JOIN knowledge.web_snapshot s ON s.id=p.snapshot_id WHERE s.review_status='approved' AND NOT EXISTS(SELECT 1 FROM knowledge.web_snapshot n WHERE n.url=s.url AND n.review_status='approved' AND n.id>s.id) AND p.embedding_model=%s AND p.embedding IS NOT NULL ORDER BY p.embedding <=> %s::public.vector LIMIT 12""",(model,vector)).fetchall()
+    # Reciprocal rank fusion keeps incomparable scores separate.
+    scores={}; records={}
+    for result in (lexical,semantic):
+        for i,row in enumerate(result,1):
+            records[row[0]]=row
+            scores[row[0]]=scores.get(row[0],0)+1/(60+i)
+    return [records[k] for k in sorted(scores,key=lambda k:(-scores[k],k))[:6]]
 
 def answer(conn,question,mode):
     if mode not in ("knowledge","data_design") or not 1<=len(question.strip())<=1000: raise ValueError("Invalid query")
@@ -43,4 +72,4 @@ def answer(conn,question,mode):
     if mode=="data_design": instruction+=" Propose schema fields, grain, validation, source mappings and synthetic-generation assumptions. Clearly label every proposal as hypothetical, never actual business transactions. Do not emit executable SQL."
     result=local_call("/api/chat",{"model":model,"stream":False,"messages":[{"role":"system","content":instruction},{"role":"user","content":json.dumps({"question":question,"evidence":evidence},ensure_ascii=False)}],"options":{"temperature":0,"num_predict":768}})
     output=result["message"]["content"]
-    return {"answer":output[:12000],"sources":[{"id":e["id"],"url":e["url"],"fetched_at":str(rows[i][2])} for i,e in enumerate(evidence)],"mode":mode,"notice":"Model-generated draft; verify claims against evidence. Public knowledge only."}
+    return {"answer":output[:12000],"sources":[{"id":e["id"],"url":e["url"],"fetched_at":str(rows[i][2]),"excerpt":e["text"]} for i,e in enumerate(evidence)],"mode":mode,"notice":"Model-generated draft; verify claims against evidence. Public knowledge only."}
