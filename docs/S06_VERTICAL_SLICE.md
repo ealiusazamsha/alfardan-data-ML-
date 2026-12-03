@@ -1,0 +1,2 @@
+# S06 vertical slice
+Local operator token gate, bounded CSV upload, 13 contract discovery, job status/retry, explicit synthetic dataset/business-unit scope, date-bounded monthly aggregation, decimal string transport, table/export in S06. Existing reference panels and pilot remain untouched. Worker currently CLI work-once. Source observations not canonical ledger. No real upload, production RBAC, chart integration or forecasting in this increment. All runtime tests pending. Local API 8002 and Vite 3000. Do not expose publicly. No mandatory paid dependencies.
