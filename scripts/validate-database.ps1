@@ -32,7 +32,7 @@ try {
     $env:DATABASE_URL = 'postgresql://enterprise_dev:local_schema_only@127.0.0.1:5434/alfardan_enterprise'
     Run-Native $Python @('-m','database.migrate')
     Run-Native $Python @('-m','database.migrate')
-    Run-Native $Python @('-m','pytest','database/test_schema.py','database/test_integrity.py','-v')
+    Run-Native $Python @('-m','pytest','database/test_schema.py','database/test_integrity.py','database/test_temporal_integrity.py','-v')
     Write-Host 'Database validation commands completed successfully. This is not a production-readiness certification.'
 } finally {
     $env:DATABASE_URL = $oldUrl
