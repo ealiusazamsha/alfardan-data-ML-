@@ -11,13 +11,23 @@ def local_call(path,payload):
         response.raise_for_status()
         return response.json()
 
+def embed_many(texts,model):
+    """Validate a bounded batch of vectors before storing or querying."""
+    if not 1<=len(texts)<=16: raise ValueError("Invalid embedding batch")
+    vectors=local_call("/api/embed",{"model":model,"input":texts})["embeddings"]
+    if len(vectors)!=len(texts): raise ValueError("Embedding count mismatch")
+    output=[]
+    for vector in vectors:
+        if len(vector)!=384 or not all(type(x) in (int,float) and math.isfinite(x) for x in vector) or not any(vector):
+            raise ValueError("Embedding must be finite, nonzero and 384 dimensional")
+        output.append("["+",".join(str(x) for x in vector)+"]")
+    return output
+
 def embed(text):
+    """Use the configured local embedding model; no external API fallback."""
     model=os.environ.get("ALFARDAN_EMBED_MODEL")
     if not model: raise ValueError("Local embedding model not configured")
-    vector=local_call("/api/embed",{"model":model,"input":text})["embeddings"][0]
-    if len(vector)!=384 or not all(isinstance(x,(int,float)) and math.isfinite(x) for x in vector) or not any(vector):
-        raise ValueError("Embedding must be finite, nonzero and 384 dimensional")
-    return "["+",".join(str(x) for x in vector)+"]"
+    return embed_many([text],model)[0]
 
 def store(conn,url,digest,raw,text):
     # Review is deliberately separate from acquisition and model inference.

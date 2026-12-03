@@ -4,8 +4,8 @@ import psycopg
 from fastapi import APIRouter,Depends,Header,HTTPException
 from pydantic import BaseModel,Field
 from typing import Literal
-from enterprise.web_acquisition import acquire
-from enterprise.public_rag import store,answer,review,index_snapshot
+from enterprise.public_rag import answer,review
+from enterprise.knowledge_worker import submit,retry
 router=APIRouter(prefix="/api/enterprise/knowledge",tags=["Public knowledge"])
 def operator(authorization:str=Header(default="")):
     expected=os.environ.get("ALFARDAN_KNOWLEDGE_TOKEN","")
@@ -14,18 +14,17 @@ def operator(authorization:str=Header(default="")):
 class Query(BaseModel):
     question:str=Field(min_length=1,max_length=1000)
     mode:Literal["knowledge","data_design"]="knowledge"
-@router.post("/fetch",dependencies=[Depends(operator)])
+@router.post("/fetch",status_code=202,dependencies=[Depends(operator)])
 def fetch_pages():
-    if os.environ.get("ALFARDAN_PUBLIC_FETCH_ENABLED")!="1": raise HTTPException(403,"Public acquisition disabled")
+    """Queue a public acquisition; the worker performs all network requests."""
     try:
-        results=[]
-        for url,digest,raw,text in acquire():
-            with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-                sid=store(conn,url,digest,raw,text)
-            results.append({"url":url,"snapshot_id":sid,"status":"pending_review" if sid else "duplicate"})
-        return {"pages":results}
-    except (ValueError,OSError,psycopg.Error,KeyError):
-        raise HTTPException(503,"Acquisition failed; inspect local service configuration")
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            return submit(conn,"fetch")
+    except PermissionError:
+        raise HTTPException(403,"Public acquisition disabled")
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Job queue unavailable")
+
 @router.post("/query",dependencies=[Depends(operator)])
 def query(q:Query):
     try:
@@ -72,11 +71,33 @@ def review_page(sid:int,body:Review):
     except (psycopg.Error,KeyError):
         raise HTTPException(503,"Review unavailable")
 
-@router.post("/snapshots/{sid}/index",dependencies=[Depends(operator)])
+@router.post("/snapshots/{sid}/index",status_code=202,dependencies=[Depends(operator)])
 def index_page(sid:int):
+    """Queue approved snapshot indexing; do not block the HTTP request."""
     try:
         with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-            count=index_snapshot(conn,sid)
-        return {"indexed":count}
-    except Exception:
-        raise HTTPException(503,"Indexing unavailable; check review and local model")
+            return submit(conn,"index",sid)
+    except ValueError:
+        raise HTTPException(409,"Approved snapshot required")
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Job queue unavailable")
+
+@router.get("/jobs",dependencies=[Depends(operator)])
+def jobs():
+    """Return sanitized job history without raw content or credentials."""
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            conn.execute("SET TRANSACTION READ ONLY")
+            rows=conn.execute("SELECT id,kind,snapshot_id,status,attempts,result,error_code FROM knowledge.web_job ORDER BY id DESC LIMIT 50").fetchall()
+            return {"jobs":[dict(zip(("id","kind","snapshot_id","status","attempts","result","error_code"),r)) for r in rows]}
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Job history unavailable")
+
+@router.post("/jobs/{jid}/retry",dependencies=[Depends(operator)])
+def retry_job(jid:int):
+    """Requeue failed jobs only, up to three attempts."""
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            return {"requeued":retry(conn,jid)}
+    except (psycopg.Error,KeyError):
+        raise HTTPException(503,"Retry unavailable")
