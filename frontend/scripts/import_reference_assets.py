@@ -11,6 +11,7 @@ from PIL import Image
 # Coordinates are normalized to the reviewed 1648x928 reference display.
 # Crop individual illustrations, never the entire dashboard as a UI.
 CROPS={
+    'S16': {'map':(255,232,830,451)},
     'S11': {'map':(255,678,430,855), **{f'thumb{i}':(259,260+i*32,298,284+i*32) for i in range(5)}},
     'S13': {f'thumb{i}':(261,498+i*28,303,522+i*28) for i in range(5)},
     'S14': {'property':(251,233,528,424)},
