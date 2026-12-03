@@ -11,6 +11,8 @@ app=FastAPI(title="Alfardan enterprise intelligence preview")
 app.include_router(knowledge_router)
 from enterprise.data_api import router as data_router
 app.include_router(data_router)
+from enterprise.public_api import router as public_router
+app.include_router(public_router)
 log=logging.getLogger(__name__)
 # All SQL is fixed, scoped to the synthetic business unit, and executed read-only.
 Q={
