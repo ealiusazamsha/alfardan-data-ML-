@@ -1,0 +1,6 @@
+import {useState} from 'react';
+import {Glyph} from './ExecutiveDashboard';
+import {screenRoute} from './WorkflowPanel';
+const links=[['S01','Executive Command Center','target'],['S02','KPI Drilldown','bars'],['S03','AI Copilot','spark'],['S05','Automotive Intelligence','car'],['S11','Hospitality Intelligence','bed'],['S16','External Risk Intelligence','globe'],['S20','Predictive Analytics & Simulation','trend'],['S36','Synthetic Data Lab','coins'],['S23','Data Engineering','bars'],['S28','ML Observability','target'],['S32','Administration','help'],['S37','AI Reporting','spark']];
+export function ReferenceBrand({id}:{id:string}){const [failed,setFailed]=useState(false);return <span className="ref-brand">{!failed&&<img src={'/reference-assets/'+id+'-logo.png'} alt="" onError={()=>setFailed(true)}/>}<span>Alfardan</span></span>}
+export function ExecutiveNav({id,onBrowse}:{id:string;onBrowse:()=>void}){return <><nav className="ref-nav" aria-label="Reference navigation">{links.map(([key,label,icon])=><a key={key} href={screenRoute(key)} aria-current={key===id?'page':undefined}><Glyph name={icon}/><span>{label}</span></a>)}</nav><button className="ref-browse" onClick={onBrowse}>Browse all 40 screens</button></>}

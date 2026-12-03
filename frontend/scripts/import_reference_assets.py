@@ -11,7 +11,7 @@ from PIL import Image
 # Coordinates are normalized to the reviewed 1648x928 reference display.
 # Crop individual illustrations, never the entire dashboard as a UI.
 CROPS={
-    "S01": {"logo":(20,10,62,55),"car":(253,570,365,711),"hotel":(600,570,711,712)},
+    "S01": {"logo":(22,11,63,54),"car":(253,570,367,711),"hotel":(601,570,713,712)},
     "S02": {"logo":(17,10,67,65),"car":(276,588,440,698),"hotel":(963,589,1142,698)},
 }
 def main():
