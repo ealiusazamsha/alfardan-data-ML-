@@ -1,0 +1,186 @@
+{
+  "S23": [
+    [
+      "Data Sources",
+      "42",
+      "+5 new",
+      "coins"
+    ],
+    [
+      "Active Pipelines",
+      "128",
+      "99.2% success",
+      "target"
+    ],
+    [
+      "Data Ingested",
+      "8.74 TB",
+      "+21.8%",
+      "coins"
+    ],
+    [
+      "Processing Jobs",
+      "5,320",
+      "+14.6%",
+      "spark"
+    ],
+    [
+      "Data Quality Score",
+      "97.8%",
+      "+1.9 pp",
+      "target"
+    ],
+    [
+      "Platform Cost",
+      "QAR 84.6K",
+      "−6.1%",
+      "coins"
+    ]
+  ],
+  "S24": [
+    [
+      "Data Sources",
+      "42",
+      "",
+      "coins"
+    ],
+    [
+      "Active Pipelines",
+      "128",
+      "+6",
+      "target"
+    ],
+    [
+      "Datasets",
+      "3,480",
+      "+12.7%",
+      "bars"
+    ],
+    [
+      "Data Quality",
+      "97.8%",
+      "+1.9 pp",
+      "target"
+    ],
+    [
+      "Avg. Pipeline Time",
+      "6.4 min",
+      "−18.3%",
+      "trend"
+    ],
+    [
+      "Pipeline Success",
+      "99.2%",
+      "+0.7 pp",
+      "spark"
+    ]
+  ],
+  "S25": [
+    [
+      "Overall Data Quality",
+      "97.8%",
+      "+1.9 pp",
+      "target"
+    ],
+    [
+      "Datasets Monitored",
+      "3,480",
+      "+12.7%",
+      "coins"
+    ],
+    [
+      "Anomalies Detected",
+      "26",
+      "−38.1%",
+      "alert"
+    ],
+    [
+      "Quality Rule Pass Rate",
+      "98.9%",
+      "+1.4 pp",
+      "bars"
+    ],
+    [
+      "Data Freshness (Avg)",
+      "4.2 min",
+      "−35.7%",
+      "trend"
+    ],
+    [
+      "Affected Data Sources",
+      "3",
+      "+1",
+      "target"
+    ]
+  ],
+  "S26": [
+    [
+      "Total Data Assets",
+      "12,846",
+      "+8.9%",
+      "coins"
+    ],
+    [
+      "Datasets",
+      "3,480",
+      "+12.7%",
+      "bars"
+    ],
+    [
+      "Data Sources",
+      "42",
+      "+6",
+      "coins"
+    ],
+    [
+      "Business Terms",
+      "1,264",
+      "+45",
+      "spark"
+    ],
+    [
+      "Certified Assets",
+      "892",
+      "+11.9%",
+      "target"
+    ],
+    [
+      "Data Quality (Avg)",
+      "97.6%",
+      "+1.8 pp",
+      "target"
+    ]
+  ],
+  "S27": [
+    [
+      "Platform Availability",
+      "99.96%",
+      "+0.03 pp",
+      "target"
+    ],
+    [
+      "Compute Utilization",
+      "68%",
+      "+5 pp",
+      "bars"
+    ],
+    [
+      "Storage Utilization",
+      "72%",
+      "+4 pp",
+      "coins"
+    ],
+    [
+      "Avg. API Latency",
+      "148 ms",
+      "−18 ms",
+      "trend"
+    ],
+    [
+      "Monthly Infra Cost",
+      "QAR 1.84M",
+      "+3.7%",
+      "coins"
+    ]
+  ]
+}

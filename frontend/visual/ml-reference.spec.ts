@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+for(const id of ['S28','S29','S30','S31'])test(id+' dedicated ML screen',async({page})=>{await page.goto('/#/'+id);await expect(page.locator('.mr-dashboard')).toBeVisible();await expect(page.locator('.mr-metrics article')).toHaveCount(id==='S31'?5:6)});
+test('feature search and selection',async({page})=>{await page.goto('/#/S30');await page.getByRole('textbox',{name:'Search features'}).fill('vehicle_age');await page.getByRole('button',{name:'vehicle_age_months',exact:true}).click();await expect(page.getByText('Detailed distribution not supplied for this feature.')).toBeVisible()});
+test('drift action does not submit job',async({page})=>{await page.goto('/#/S29');await page.getByRole('button',{name:'Create Job',exact:true}).click();await expect(page.getByRole('status')).toContainText('No job submitted')});
+test('attribution what-if updates locally',async({page})=>{await page.goto('/#/S31');await page.getByRole('slider',{name:/Service Visits/}).focus();await page.keyboard.press('Home');await expect(page.locator('.mr-result')).toContainText('0.56')});

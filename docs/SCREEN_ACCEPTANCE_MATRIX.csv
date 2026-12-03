@@ -1,0 +1,41 @@
+screen,route,module,layout,api_preview,acceptance
+S01,/executive/executive-command-center,M01,implemented,pending,unverified
+S02,/executive/kpi-drilldown-performance-analysis,M01,implemented,pending,unverified
+S03,/executive/ai-copilot-decision-support,M01,implemented,pending,unverified
+S04,/executive/kpi-explorer,M01,implemented,pending,unverified
+S05,/automotive/automotive-executive-intelligence,M02,implemented,separate synthetic preview,unverified
+S06,/automotive/sales-intelligence,M02,implemented,separate synthetic preview,unverified
+S07,/automotive/after-sales-service-operations,M02,implemented,separate synthetic preview,unverified
+S08,/automotive/spare-parts-supply-chain-intelligence,M02,implemented,separate synthetic preview,unverified
+S09,/automotive/warranty-anomaly-detection,M02,implemented,separate synthetic preview,unverified
+S10,/automotive/automotive-customer-360,M02,implemented,separate synthetic preview,unverified
+S11,/hospitality/hospitality-executive-dashboard,M03,implemented,pending,unverified
+S12,/hospitality/rooms-occupancy-intelligence,M03,implemented,pending,unverified
+S13,/hospitality/food-beverage-intelligence,M03,implemented,pending,unverified
+S14,/hospitality/property-asset-predictive-maintenance-intelligence,M03,implemented,pending,unverified
+S15,/hospitality/hospitality-revenue-finance,M03,implemented,pending,unverified
+S16,/risk/global-event-monitoring-geospatial-risk,M04,implemented,pending,unverified
+S17,/risk/event-impact-assessment,M04,implemented,pending,unverified
+S18,/risk/predictive-insights-forecasting,M04,implemented,pending,unverified
+S19,/risk/risk-mitigation-business-resilience,M04,implemented,pending,unverified
+S20,/risk/advanced-predictive-analytics-forecasting,M04,implemented,pending,unverified
+S21,/risk/what-if-scenario-monte-carlo-simulation,M04,implemented,pending,unverified
+S22,/risk/forecast-assumptions-sensitivity-analysis,M04,implemented,pending,unverified
+S23,/data/data-engineering-control-center,M05,implemented,pending,unverified
+S24,/data/interactive-data-lineage-pipeline-visualization,M05,implemented,pending,unverified
+S25,/data/data-quality-anomaly-monitoring,M05,implemented,pending,unverified
+S26,/data/enterprise-data-catalog-data-source-explorer,M05,implemented,pending,unverified
+S27,/data/infrastructure-performance-finops,M05,implemented,pending,unverified
+S28,/ml/ml-model-registry-performance-dashboard,M06,implemented,pending,unverified
+S29,/ml/model-drift-prediction-monitoring,M06,implemented,pending,unverified
+S30,/ml/feature-store-feature-engineering-explorer,M06,implemented,pending,unverified
+S31,/ml/explainable-ai-prediction-attribution,M06,implemented,pending,unverified
+S32,/admin/user-management-role-based-access-control,M07,implemented,pending,unverified
+S33,/admin/security-audit-trail,M07,implemented,pending,unverified
+S34,/admin/data-governance-access-approvals,M07,implemented,pending,unverified
+S35,/admin/system-configuration-integration-management,M07,implemented,pending,unverified
+S36,/laboratory/web-data-acquisition-knowledge-extraction,M08,implemented,pending,unverified
+S37,/reporting/ai-conversational-reporting-assistant,M09,implemented,pending,unverified
+S38,/reporting/advanced-custom-report-builder,M09,implemented,pending,unverified
+S39,/reporting/report-repository-management,M09,implemented,pending,unverified
+S40,/reporting/ai-report-orchestrator-scheduling,M09,implemented,pending,unverified

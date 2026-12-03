@@ -1,0 +1,125 @@
+{
+  "S28": [
+    [
+      "Total Models",
+      "28",
+      "+4 new"
+    ],
+    [
+      "Deployed Models",
+      "14",
+      "+2"
+    ],
+    [
+      "Model Accuracy (Avg)",
+      "94.6%",
+      "+3.1 pp"
+    ],
+    [
+      "Training Jobs",
+      "32",
+      "+18.5%"
+    ],
+    [
+      "Deployment Success",
+      "98.7%",
+      "+1.2 pp"
+    ],
+    [
+      "Model Uptime",
+      "99.9%",
+      "+0.1 pp"
+    ]
+  ],
+  "S29": [
+    [
+      "Models Monitored",
+      "18",
+      "12 Production"
+    ],
+    [
+      "Drift Detected",
+      "3",
+      "16.7%"
+    ],
+    [
+      "Performance Change",
+      "−2.8 pp",
+      "vs. previous 30 days"
+    ],
+    [
+      "Models in Degradation",
+      "2",
+      "Require action"
+    ],
+    [
+      "Retraining Due",
+      "4",
+      "Next 14 days"
+    ],
+    [
+      "Model Health",
+      "83%",
+      "+4 pp"
+    ]
+  ],
+  "S30": [
+    [
+      "Total Features",
+      "2,846",
+      "+7.8%"
+    ],
+    [
+      "Feature Sets",
+      "168",
+      "+12"
+    ],
+    [
+      "Online Features",
+      "612",
+      "+9.5%"
+    ],
+    [
+      "Offline Features",
+      "2,234",
+      "+7.3%"
+    ],
+    [
+      "Feature Pipelines",
+      "24",
+      "22 healthy · 2 warning"
+    ],
+    [
+      "Active Model Consumers",
+      "18",
+      "Forecasting, Risk, Churn"
+    ]
+  ],
+  "S31": [
+    [
+      "Explained Predictions",
+      "48,732",
+      "+6.2%"
+    ],
+    [
+      "Model Accuracy",
+      "0.915",
+      "+1.3 pp"
+    ],
+    [
+      "Explanation Coverage",
+      "99.4%",
+      "+0.2 pp"
+    ],
+    [
+      "Avg. Top-5 Feature Impact",
+      "78.6%",
+      "Reference"
+    ],
+    [
+      "Prediction Trust Score",
+      "0.92 / 1.00",
+      "High"
+    ]
+  ]
+}

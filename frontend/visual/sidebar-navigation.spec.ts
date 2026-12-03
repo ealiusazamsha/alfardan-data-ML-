@@ -1,0 +1,40 @@
+import {test,expect} from '@playwright/test';
+import contract from '../src/referenceContract.json';
+test('all 40 canonical links are reachable without parent navigation',async({page})=>{
+ await page.goto('/#/S01');
+ const nav=page.getByRole('navigation',{name:'Workspace navigation'});
+ const parent=nav.getByRole('button',{name:'Automotive Intelligence',exact:true});
+ await expect(parent).toHaveAttribute('aria-expanded','false');
+ await parent.click();
+ await expect(parent).toHaveAttribute('aria-expanded','true');
+ await expect(page.getByRole('heading',{level:1})).toContainText('S01');
+ await nav.getByRole('link',{name:'S06 Sales Intelligence'}).click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('S06');
+ await expect(nav.getByRole('link',{name:'S06 Sales Intelligence'})).toHaveAttribute('aria-current','page');
+ await nav.getByRole('button',{name:'Expand all',exact:true}).click();
+ for(const r of contract.routes)await expect(nav.locator('a[href="#'+r.route+'"]')).toHaveCount(1);
+ await nav.getByRole('button',{name:'Collapse all',exact:true}).click();
+ await expect(nav.getByRole('button',{name:'Automotive Intelligence',exact:true})).toHaveAttribute('aria-expanded','false');
+});
+test('search crosses modules and dashboard families',async({page})=>{
+ await page.goto('/#/S03');
+ const nav=page.getByRole('navigation',{name:'Workspace navigation'});
+ await nav.getByRole('textbox',{name:'Search navigation'}).fill('S31');
+ await nav.getByRole('link',{name:/S31 Explainable AI/}).click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('S31');
+ await expect(nav.getByRole('link',{name:/S31 Explainable AI/})).toHaveAttribute('aria-current','page');
+ await page.goBack();
+ await expect(page.getByRole('heading',{level:1})).toContainText('S03');
+});
+test('mobile disclosure closes after choosing child',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/#/S01');
+ const toggle=page.getByRole('button',{name:'Toggle menu'});
+ await toggle.click();
+ const nav=page.getByRole('navigation',{name:'Workspace navigation'});
+ await nav.getByRole('button',{name:'Hospitality Intelligence',exact:true}).click();
+ await nav.getByRole('link',{name:/S12 Rooms/}).click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('S12');
+ await expect(page.getByRole('button',{name:'Toggle menu'})).toHaveAttribute('aria-expanded','false');
+ await expect(page.locator('#workspace-sidebar')).toBeHidden();
+});
