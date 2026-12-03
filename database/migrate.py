@@ -3,6 +3,8 @@ import hashlib, os
 from pathlib import Path
 import psycopg
 
+import utils.transport
+import utils.session
 def migrate():
     with psycopg.connect(os.environ["DATABASE_URL"]) as c:
         c.execute("SELECT pg_advisory_xact_lock(684001)")
