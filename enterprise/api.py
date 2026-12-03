@@ -6,7 +6,13 @@ from psycopg.rows import dict_row
 from fastapi import FastAPI,HTTPException
 from enterprise.seed_automotive import CODE
 
-app=FastAPI(title="Alfardan enterprise automotive preview")
+from enterprise.knowledge_api import router as knowledge_router
+app=FastAPI(title="Alfardan enterprise intelligence preview")
+app.include_router(knowledge_router)
+from enterprise.data_api import router as data_router
+app.include_router(data_router)
+from enterprise.public_api import router as public_router
+app.include_router(public_router)
 log=logging.getLogger(__name__)
 # All SQL is fixed, scoped to the synthetic business unit, and executed read-only.
 Q={
