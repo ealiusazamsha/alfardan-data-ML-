@@ -1,0 +1,242 @@
+[
+  {
+    "id": "S01",
+    "title": "Executive Command Center",
+    "module": "M01",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S02",
+    "title": "KPI Drilldown & Performance Analysis",
+    "module": "M01",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S03",
+    "title": "AI Copilot & Decision Support",
+    "module": "M01",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S04",
+    "title": "KPI Explorer",
+    "module": "M01",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S05",
+    "title": "Automotive Executive Intelligence",
+    "module": "M02",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S06",
+    "title": "Sales Intelligence",
+    "module": "M02",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S07",
+    "title": "After-sales Service Operations",
+    "module": "M02",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S08",
+    "title": "Spare Parts & Supply Chain Intelligence",
+    "module": "M02",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S09",
+    "title": "Warranty & Anomaly Detection",
+    "module": "M02",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S10",
+    "title": "Automotive Customer 360",
+    "module": "M02",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S11",
+    "title": "Hospitality Executive Dashboard",
+    "module": "M03",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S12",
+    "title": "Rooms & Occupancy Intelligence",
+    "module": "M03",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S13",
+    "title": "Food & Beverage Intelligence",
+    "module": "M03",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S14",
+    "title": "Property Asset & Predictive Maintenance Intelligence",
+    "module": "M03",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S15",
+    "title": "Hospitality Revenue & Finance",
+    "module": "M03",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S16",
+    "title": "Global Event Monitoring & Geospatial Risk",
+    "module": "M04",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S17",
+    "title": "Event Impact Assessment",
+    "module": "M04",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S18",
+    "title": "Predictive Insights & Forecasting",
+    "module": "M04",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S19",
+    "title": "Risk Mitigation & Business Resilience",
+    "module": "M04",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S20",
+    "title": "Advanced Predictive Analytics & Forecasting",
+    "module": "M04",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S21",
+    "title": "What-if Scenario & Monte Carlo Simulation",
+    "module": "M04",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S22",
+    "title": "Forecast Assumptions & Sensitivity Analysis",
+    "module": "M04",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S23",
+    "title": "Data Engineering Control Center",
+    "module": "M05",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S24",
+    "title": "Interactive Data Lineage & Pipeline Visualization",
+    "module": "M05",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S25",
+    "title": "Data Quality & Anomaly Monitoring",
+    "module": "M05",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S26",
+    "title": "Enterprise Data Catalog & Data Source Explorer",
+    "module": "M05",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S27",
+    "title": "Infrastructure Performance & FinOps",
+    "module": "M05",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S28",
+    "title": "ML Model Registry & Performance Dashboard",
+    "module": "M06",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S29",
+    "title": "Model Drift & Prediction Monitoring",
+    "module": "M06",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S30",
+    "title": "Feature Store & Feature Engineering Explorer",
+    "module": "M06",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S31",
+    "title": "Explainable AI & Prediction Attribution",
+    "module": "M06",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S32",
+    "title": "User Management & Role-Based Access Control",
+    "module": "M07",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S33",
+    "title": "Security & Audit Trail",
+    "module": "M07",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S34",
+    "title": "Data Governance & Access Approvals",
+    "module": "M07",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S35",
+    "title": "System Configuration & Integration Management",
+    "module": "M07",
+    "provenance": "New static mockup"
+  },
+  {
+    "id": "S36",
+    "title": "Web Data Acquisition & Knowledge Extraction",
+    "module": "M08",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S37",
+    "title": "AI Conversational Reporting Assistant",
+    "module": "M09",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S38",
+    "title": "Advanced Custom Report Builder",
+    "module": "M09",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S39",
+    "title": "Report Repository & Management",
+    "module": "M09",
+    "provenance": "Existing-source candidate"
+  },
+  {
+    "id": "S40",
+    "title": "AI Report Orchestrator & Scheduling",
+    "module": "M09",
+    "provenance": "Existing-source candidate"
+  }
+]
