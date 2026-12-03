@@ -26,4 +26,4 @@ jobs:
           python-version: '3.12'
       - run: pip install -r database/requirements.txt
       - run: python -m database.migrate
-      - run: python -m pytest database/test_schema.py database/test_integrity.py database/test_temporal_integrity.py database/test_inventory_security.py database/test_ai_ready.py -q
+      - run: python -m pytest database/test_schema.py database/test_integrity.py database/test_temporal_integrity.py database/test_inventory_security.py database/test_ai_ready.py database/test_transaction_controls.py database/concurrency_checks.py -q
